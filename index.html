@@ -1,21 +1,11 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kang Wonji — Design Portfolio</title>
-<meta name="description" content="브랜드·편집 디자이너 강원지의 포트폴리오">
-<meta name="theme-color" content="#F5F3ED">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" href="assets/favicon-180.png">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Kang Wonji — Design Portfolio">
-<meta property="og:description" content="브랜드·편집 디자이너 강원지의 포트폴리오">
-<meta property="og:image" content="assets/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<!-- dc 런타임(support.js)이 window.React를 필요로 함 — 배포 안정성을 위해 vendor/에 로컬 사본 사용 -->
-<script src="vendor/react.production.min.js"></script>
-<script src="vendor/react-dom.production.min.js"></script>
+<!-- 로컬 실행용: dc 런타임(support.js)이 window.React를 필요로 함 -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
 </head>
 <body>
@@ -30,8 +20,8 @@
   <link rel="stylesheet" href="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/styles.css">
   <script src="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/_ds_bundle.js"></script>
   <script src="chroma-key.js"></script>
-  <script src="vendor/gsap.min.js"></script>
-  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <style>body{margin:0;background:var(--bg-page);color:var(--fg-1);font-family:var(--font-sans);word-break:keep-all}a{color:var(--brown-600);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}</style>
 </helmet>
 <div ref="{{ rootRef }}" style="min-height:100vh;background:var(--bg-page);color:var(--charcoal)">
@@ -421,10 +411,7 @@ class Component extends DCLogic {
     const wait = () => { if (window.gsap && window.ScrollTrigger) this.initMotion(); else if (n++ < 100) setTimeout(wait, 50); };
     wait();
   }
-  componentDidUpdate() {
-    // dc 런타임은 prevState를 넘겨주지 않으므로 직접 이전 상태를 기억
-    const prev = this._prevSt || { open: null, lang: this.state.lang };
-    this._prevSt = { open: this.state.open, lang: this.state.lang };
+  componentDidUpdate(_, prev) {
     if (prev.open !== this.state.open) requestAnimationFrame(() => this.initMotion());
     else if (prev.lang !== this.state.lang && window.ScrollTrigger) requestAnimationFrame(() => window.ScrollTrigger.refresh());
   }
