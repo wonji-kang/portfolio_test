@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "mode": "omelette",
+  "root": "project/",
+  "title": "디자인 포트폴리오 웹사이트 구축",
+  "entry": "Portfolio.dc.html",
+  "pages": [
+    {
+      "path": "Portfolio.dc.html",
+      "title": "Portfolio",
+      "kind": "page"
+    }
+  ],
+  "migratorVersion": "artifact-migrator (claude-design-backend 1a1b12dd776d)",
+  "createdAt": "2026-12-01T08:52:08.918Z",
+  "source": {
+    "v": 1,
+    "app": "claude-design",
+    "url": "https://claude.ai/design/p/4e3960f9-e3b2-46c5-8cd3-c7e089d3546a",
+    "projectId": "4e3960f9-e3b2-46c5-8cd3-c7e089d3546a",
+    "exportedAt": "2026-12-01T08:52:08.918Z"
+  },
+  "report": {
+    "itemsVersion": 2,
+    "pages": {
+      "total": 1,
+      "ok": 1,
+      "partial": 0,
+      "notMigrated": 0
+    },
+    "items": [],
+    "truncated": 0,
+    "truncatedLeftOut": 0
+  }
+}

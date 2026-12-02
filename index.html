@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kang Wonji — Design Portfolio</title>
+<meta name="description" content="브랜드·편집 디자이너 강원지의 포트폴리오">
+<meta name="theme-color" content="#F5F3ED">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kang Wonji — Design Portfolio">
+<meta property="og:description" content="브랜드·편집 디자이너 강원지의 포트폴리오">
+<meta property="og:image" content="assets/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<!-- dc 런타임(support.js)이 window.React를 필요로 함 — 배포 안정성을 위해 vendor/에 로컬 사본 사용 -->
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/tokens/effects.css">
+  <link rel="stylesheet" href="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/tokens/base.css">
+  <link rel="stylesheet" href="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/styles.css">
+  <script src="_ds/human-hours-design-system-479b56c8-19bd-449d-92cf-759fd6434de6/_ds_bundle.js"></script>
+  <script src="chroma-key.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <style>body{margin:0;background:var(--bg-page);color:var(--fg-1);font-family:var(--font-sans);word-break:keep-all}a{color:var(--brown-600);text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:3px}</style>
+</helmet>
+<div ref="{{ rootRef }}" style="min-height:100vh;background:var(--bg-page);color:var(--charcoal)">
+  <header style="{{ headerStyle }}">
+    <div style="max-width:1240px;margin:0 auto;height:100%;padding:0 max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:16px">
+      <a href="#top" onClick="{{ navTop }}" style="{{ miniStyle }}">wonji</a>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(251,250,246,.7);border:1px solid var(--border-hairline)">
+          <button onClick="{{ setKo }}" style="{{ koBtn }}">KO</button>
+          <button onClick="{{ setEn }}" style="{{ enBtn }}">EN</button>
+        </div>
+        <button onClick="{{ openMenu }}" aria-label="Menu" style="width:48px;height:44px;border:0;border-radius:999px;background:var(--brown-600);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
+          <span style="display:block;width:18px;height:2px;background:var(--mint-300);border-radius:2px"></span>
+          <span style="display:block;width:18px;height:2px;background:var(--mint-300);border-radius:2px"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div style="{{ menuStyle }}">
+    <div style="max-width:1240px;margin:0 auto;height:100%;box-sizing:border-box;padding:0 max(4vw,16px) 48px;display:flex;flex-direction:column">
+      <div style="height:64px;display:flex;align-items:center;justify-content:space-between">
+        <span style="font-size:22px;font-weight:700;letter-spacing:-0.05em;color:var(--mint-300)">wonji</span>
+        <button onClick="{{ closeMenu }}" aria-label="Close" style="width:48px;height:44px;border:0;border-radius:999px;background:var(--mint-300);cursor:pointer;display:grid;place-items:center">
+          <x-import component-from-global-scope="HumanHoursDesignSystem_479b56.Icon" name="x" size="{{ 20 }}" hint-size="20px,20px"></x-import>
+        </button>
+      </div>
+      <nav style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px">
+        <sc-for list="{{ menuLinks }}" as="m" hint-placeholder-count="4">
+          <a href="#" onClick="{{ m.go }}" style="display:flex;align-items:baseline;gap:20px;color:var(--mint-300);font-size:clamp(48px,9vw,112px);font-weight:700;letter-spacing:-0.045em;line-height:1.05;text-decoration:none">
+            <span style="font-family:var(--font-mono);font-size:14px;font-weight:400;letter-spacing:0.08em">{{ m.no }}</span>
+            <span>{{ m.label }}</span>
+          </a>
+        </sc-for>
+      </nav>
+      <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mint-300)">
+        <span>hello@kangwonji.com</span>
+        <span style="font-family:var(--font-mono)">Kang Wonji — Portfolio 2026</span>
+      </div>
+    </div>
+  </div>
+
+  <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+    <main id="top">
+      <section data-hero="1" style="position:relative;height:100vh">
+       <div style="position:relative;height:100vh;overflow:hidden;display:flex;flex-direction:column">
+        <div style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding-top:72px">
+          <div data-herochar="1" style="position:relative;z-index:2;height:100%;display:flex;align-items:center;justify-content:center">
+            <div ref="{{ videoRef }}" style="position:relative;height:100%;aspect-ratio:3/4;max-width:100%;will-change:opacity"><img src="assets/hero-poster.png" alt="" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain"><canvas ref="{{ keyCanvasRef }}" aria-label="Kang Wonji 3D character" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .4s"></canvas><video ref="{{ keyVideoRef }}" src="assets/hero.mp4" autoplay="" muted="" loop="" playsinline="" preload="auto" aria-hidden="true" style="position:absolute;width:2px;height:2px;opacity:0;pointer-events:none"></video></div>
+          </div>
+        </div>
+        <div style="max-width:1240px;width:100%;margin:0 auto;box-sizing:border-box;padding:0 max(4vw,16px) 28px">
+          <div data-wmwrap="1" style="transform-origin:50% 100%">
+            <h1 data-wm="1" aria-label="Design Portfolio" style="margin:0;display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 .28em;overflow:hidden;padding-bottom:.08em;font-size:clamp(22px,5.75vw,82px);font-weight:700;line-height:.95;letter-spacing:-0.05em;color:var(--brown-600)">
+              <span style="display:flex"><span style="display:inline-block">D</span><span style="display:inline-block">e</span><span style="display:inline-block">s</span><span style="display:inline-block">i</span><span style="display:inline-block">g</span><span style="display:inline-block">n</span></span>
+              <span style="display:flex;font-weight:400;letter-spacing:-0.045em;color:var(--charcoal)"><span style="display:inline-block">P</span><span style="display:inline-block">o</span><span style="display:inline-block">r</span><span style="display:inline-block">t</span><span style="display:inline-block">f</span><span style="display:inline-block">o</span><span style="display:inline-block">l</span><span style="display:inline-block">i</span><span style="display:inline-block">o</span></span>
+            </h1>
+          </div>
+          <div data-cap="1" style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px;border-top:1px solid var(--border-hairline);font-size:15px">
+            <span style="font-weight:600">Kang Wonji</span>
+            <span style="color:var(--fg-2)">{{ t.role }}</span>
+            <span style="font-family:var(--font-mono);font-size:13px;color:var(--fg-3)">SCROLL ↓</span>
+          </div>
+        </div>
+       </div>
+      </section>
+
+      <section id="about" style="position:relative;overflow:hidden">
+        <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none" aria-hidden="true">
+          <path data-curve="1" d="M -80 220 C 260 40, 520 520, 760 420 S 1180 60, 1520 360" fill="none" stroke="var(--mint-100)" stroke-width="64" stroke-linecap="round"></path>
+        </svg>
+        <div style="position:relative;max-width:1240px;margin:0 auto;padding:clamp(96px,12vw,160px) max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,64px)">
+          <div style="display:flex;flex-direction:column;gap:28px">
+            <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.08em;color:var(--fg-3)">01 — ABOUT</div>
+            <h2 data-lines="1" style="margin:0;font-size:clamp(28px,3.4vw,44px);font-weight:700;line-height:1.15;letter-spacing:-0.025em;color:var(--brown-600)">
+              <sc-for list="{{ t.lead }}" as="ln" hint-placeholder-count="4">
+                <span style="display:block;overflow:hidden"><span data-line="1" style="display:block">{{ ln }}</span></span>
+              </sc-for>
+            </h2>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:28px;padding-top:44px">
+            <div data-fade="1" style="width:min(100%,260px);border-radius:2px;overflow:hidden;box-shadow:var(--shadow-paper)">
+              <x-import component-from-global-scope="HumanHoursDesignSystem_479b56.MediaPlaceholder" label="Profile" ratio="4/5" hint-size="100%,320px"></x-import>
+            </div>
+            <p data-fade="1" style="margin:0;font-size:clamp(20px,2.2vw,26px);line-height:1.3;letter-spacing:-0.015em">Brand &amp; editorial designer, making identities and print that work on site.</p>
+            <p data-fade="1" style="margin:0;font-size:17px;line-height:1.7;color:var(--fg-2);max-width:480px">{{ t.aboutBody }}</p>
+            <div data-fade="1" style="display:flex">
+              <div data-mag="1">
+                <x-import component-from-global-scope="HumanHoursDesignSystem_479b56.Button" variant="secondary" icon-right="arrow-right" on-click="{{ navContact }}" hint-size="130px,44px">Contact</x-import>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="work" style="max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) max(4vw,16px)">
+        <div style="text-align:center;display:flex;flex-direction:column;align-items:center;gap:16px;margin-bottom:clamp(48px,6vw,80px)">
+          <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.08em;color:var(--fg-3)">02 — SELECTED WORK</div>
+          <h2 data-lines="1" style="margin:0;font-size:clamp(36px,5vw,52px);font-weight:700;line-height:1.05;letter-spacing:-0.035em;color:var(--brown-600)"><span style="display:block;overflow:hidden"><span data-line="1" style="display:block">Selected Work</span></span></h2>
+          <p data-fade="1" style="margin:0;font-size:15px;color:var(--fg-3)">{{ t.workNote }}</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:clamp(40px,5vw,72px)">
+          <sc-for list="{{ works }}" as="p" hint-placeholder-count="4">
+            <article data-work="1" onClick="{{ p.open }}" style="display:flex;flex-wrap:wrap-reverse;gap:clamp(24px,4vw,64px);padding-top:24px;border-top:1.5px solid var(--brown-600);cursor:pointer">
+              <div data-wt="1" style="flex:1 1 280px;display:flex;flex-direction:column;gap:14px">
+                <span style="font-family:var(--font-mono);font-size:13px;color:var(--fg-3)">{{ p.no }}</span>
+                <h3 style="margin:0;font-size:clamp(28px,3.4vw,42px);font-weight:700;line-height:1.08;letter-spacing:-0.035em;color:var(--brown-600)">{{ p.title }}</h3>
+                <span style="font-size:15px;color:var(--fg-2)">{{ p.catLabel }}</span>
+                <span style="margin-top:auto;display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600">{{ t.view }}<x-import component-from-global-scope="HumanHoursDesignSystem_479b56.Icon" name="arrow-up-right" size="{{ 16 }}" hint-size="16px,16px"></x-import></span>
+              </div>
+              <div data-th="1" style="flex:1.5 1 420px;aspect-ratio:16/9;overflow:hidden;border-radius:2px;background:var(--bg-sunken)">
+                <div style="width:100%;height:100%;transition:transform .8s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.04)">
+                  <div data-par="1" style="position:relative;top:-7%;height:114%">
+                    <x-import component-from-global-scope="HumanHoursDesignSystem_479b56.MediaPlaceholder" label="{{ p.title }}" hint-size="100%,100%"></x-import>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </section>
+
+      <section id="services" style="border-top:1px solid var(--border-hairline)">
+        <div style="max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) max(4vw,16px)">
+          <div style="display:flex;flex-direction:column;gap:16px;margin-bottom:clamp(40px,5vw,64px)">
+            <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.08em;color:var(--fg-3)">03 — SERVICES</div>
+            <h2 data-lines="1" style="margin:0;font-size:clamp(36px,5vw,52px);font-weight:700;line-height:1.05;letter-spacing:-0.035em;color:var(--brown-600)"><span style="display:block;overflow:hidden"><span data-line="1" style="display:block">What I do</span></span></h2>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 clamp(24px,4vw,64px)">
+            <sc-for list="{{ t.svc }}" as="s" hint-placeholder-count="4">
+              <div data-fade="1" style="display:flex;gap:20px;padding:28px 0 40px;border-top:1px solid var(--border-hairline)">
+                <span style="font-family:var(--font-mono);font-size:13px;color:var(--fg-3);padding-top:6px">{{ s.no }}</span>
+                <div style="display:flex;flex-direction:column;gap:10px">
+                  <h3 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.025em">{{ s.title }}</h3>
+                  <p style="margin:0;font-size:16px;line-height:1.6;color:var(--fg-2);max-width:420px">{{ s.body }}</p>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" style="background:var(--surface-inverse);color:var(--fg-inverse);overflow:hidden">
+        <div style="max-width:1240px;margin:0 auto;padding:clamp(72px,10vw,140px) max(4vw,16px) 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:clamp(24px,4vw,64px)">
+          <div style="display:flex;flex-direction:column;gap:28px;padding-bottom:64px">
+            <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.08em;color:var(--mint-300)">04 — CONTACT</div>
+            <h2 data-lines="1" style="margin:0;font-size:clamp(36px,5vw,60px);font-weight:700;line-height:1.08;letter-spacing:-0.035em">
+              <sc-for list="{{ t.contactLines }}" as="ln" hint-placeholder-count="2">
+                <span style="display:block;overflow:hidden"><span data-line="1" style="display:block">{{ ln }}</span></span>
+              </sc-for>
+            </h2>
+            <p data-fade="1" style="margin:0;font-size:17px;line-height:1.7;max-width:420px">{{ t.contactBody }}</p>
+            <div data-fade="1" style="display:flex">
+              <div data-mag="1">
+                <a href="mailto:hello@kangwonji.com" style="display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 24px;border-radius:999px;background:var(--mint-300);color:var(--brown-600);font-size:17px;font-weight:600;text-decoration:none">hello@kangwonji.com</a>
+              </div>
+            </div>
+          </div>
+          <div ref="{{ floatRef }}" style="position:relative;min-height:540px;user-select:none">
+            <div data-obj="1" data-amp="5" data-depth="8" style="position:absolute;left:50%;top:50%;width:min(100%,420px);margin-left:max(-50%,-210px);margin-top:-230px;z-index:2">
+              <div data-fl="1" style="will-change:transform"><div data-px="1" style="will-change:transform">
+                <img src="assets/character-contact.png" alt="Kang Wonji character at a desk" draggable="false" style="display:block;width:100%;height:auto;filter:drop-shadow(0 24px 28px rgba(0,0,0,.28))">
+              </div></div>
+            </div>
+            <div data-obj="1" data-amp="12" data-depth="18" style="position:absolute;left:4%;top:8%;z-index:3">
+              <div data-fl="1" style="will-change:transform"><div data-px="1" style="will-change:transform">
+                <div style="padding:10px 20px;border-radius:999px;background:var(--mint-300);color:var(--brown-600);font-size:18px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.2)">Say hi!</div>
+              </div></div>
+            </div>
+            <div data-obj="1" data-amp="14" data-depth="20" style="position:absolute;right:2%;top:14%;z-index:3">
+              <div data-fl="1" style="will-change:transform"><div data-px="1" style="will-change:transform">
+                <div style="width:96px;height:96px;border-radius:50%;background:var(--paper-1);color:var(--brown-600);display:grid;place-items:center;text-align:center;font-size:15px;font-weight:700;line-height:1.1;letter-spacing:-0.01em;box-shadow:0 10px 20px rgba(0,0,0,.2)">Thank<br>you</div>
+              </div></div>
+            </div>
+            <div data-obj="1" data-amp="9" data-depth="14" style="position:absolute;left:0;bottom:12%;z-index:3">
+              <div data-fl="1" style="will-change:transform"><div data-px="1" style="will-change:transform">
+                <div style="padding:8px 16px;border-radius:6px;background:var(--paper-1);color:var(--brown-600);font-family:var(--font-mono);font-size:13px;letter-spacing:0.06em;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.2)">BRAND · EDITORIAL</div>
+              </div></div>
+            </div>
+            <div data-obj="1" data-amp="11" data-depth="16" style="position:absolute;right:6%;bottom:6%;z-index:3">
+              <div data-fl="1" style="will-change:transform"><div data-px="1" style="will-change:transform">
+                <div style="padding:10px 18px;border-radius:999px;background:var(--mint-300);color:var(--brown-600);font-size:16px;font-weight:700;white-space:nowrap;box-shadow:0 10px 20px rgba(0,0,0,.2)">감사합니다 :)</div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+        <footer style="max-width:1240px;margin:0 auto;padding:24px max(4vw,16px) 32px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center;border-top:1px solid rgba(245,243,237,.2);font-size:14px">
+          <span style="font-family:var(--font-mono);font-size:13px">© 2026 Kang Wonji</span>
+          <div style="display:flex;gap:24px">
+            <a href="#" style="color:var(--fg-inverse)">Instagram</a>
+            <a href="#" style="color:var(--fg-inverse)">Behance</a>
+          </div>
+          <a href="#top" onClick="{{ navTop }}" style="color:var(--fg-inverse)">{{ t.toTop }}</a>
+        </footer>
+      </section>
+    </main>
+  </sc-if>
+
+  <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+    <main style="padding-top:64px">
+      <section style="max-width:1240px;margin:0 auto;padding:72px max(4vw,16px) 56px">
+        <div style="margin-bottom:48px">
+          <x-import component-from-global-scope="HumanHoursDesignSystem_479b56.Button" variant="ghost" size="sm" icon-left="arrow-left" on-click="{{ navWork }}" hint-size="100px,36px">{{ t.back }}</x-import>
+        </div>
+        <div style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.08em;color:var(--fg-3);margin-bottom:20px">{{ cur.no }} — {{ cur.catLabel }}</div>
+        <h1 data-lines="1" style="margin:0;max-width:960px;font-size:clamp(40px,6vw,80px);font-weight:700;line-height:1.05;letter-spacing:-0.035em;color:var(--brown-600)"><span style="display:block;overflow:hidden"><span data-line="1" style="display:block">{{ cur.title }}</span></span></h1>
+        <p data-fade="1" style="margin:28px 0 0;max-width:640px;font-size:20px;line-height:1.6;color:var(--fg-2)">{{ t.summaryPh }}</p>
+        <div data-fade="1" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:24px;margin-top:56px;padding-top:24px;border-top:1.5px solid var(--brown-600)">
+          <div><div style="font-size:13px;color:var(--fg-3);margin-bottom:8px">{{ t.mClient }}</div><div style="font-size:16px">—</div></div>
+          <div><div style="font-size:13px;color:var(--fg-3);margin-bottom:8px">{{ t.mField }}</div><div style="font-size:16px">{{ cur.catLabel }}</div></div>
+          <div><div style="font-size:13px;color:var(--fg-3);margin-bottom:8px">{{ t.mRole }}</div><div style="font-size:16px">—</div></div>
+          <div><div style="font-size:13px;color:var(--fg-3);margin-bottom:8px">{{ t.mYear }}</div><div style="font-size:16px">—</div></div>
+        </div>
+      </section>
+      <section style="max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)">
+        <div data-fade="1" style="border-radius:2px;overflow:hidden"><x-import component-from-global-scope="HumanHoursDesignSystem_479b56.MediaPlaceholder" label="Key visual" ratio="16/9" hint-size="100%,600px"></x-import></div>
+      </section>
+      <section style="max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 64px">
+        <h2 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.025em">{{ t.s1 }}</h2>
+        <p data-fade="1" style="margin:0 0 32px;font-size:17px;line-height:1.7;color:var(--fg-2);max-width:640px">{{ t.s1Ph }}</p>
+        <h2 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.025em">{{ t.s2 }}</h2>
+        <p data-fade="1" style="margin:0 0 32px;font-size:17px;line-height:1.7;color:var(--fg-2);max-width:640px">{{ t.s2Ph }}</p>
+      </section>
+      <section style="max-width:1240px;margin:0 auto;padding:0 max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px">
+        <div data-fade="1" style="border-radius:2px;overflow:hidden"><x-import component-from-global-scope="HumanHoursDesignSystem_479b56.MediaPlaceholder" label="Process" ratio="1/1" hint-size="100%,500px"></x-import></div>
+        <div data-fade="1" style="border-radius:2px;overflow:hidden"><x-import component-from-global-scope="HumanHoursDesignSystem_479b56.MediaPlaceholder" label="Process" ratio="1/1" hint-size="100%,500px"></x-import></div>
+      </section>
+      <section style="max-width:1240px;margin:0 auto;padding:clamp(56px,8vw,110px) max(4vw,16px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px 64px">
+        <h2 style="margin:0;font-size:26px;font-weight:700;letter-spacing:-0.025em">{{ t.s3 }}</h2>
+        <p data-fade="1" style="margin:0;font-size:17px;line-height:1.7;color:var(--fg-2);max-width:640px">{{ t.s3Ph }}</p>
+      </section>
+      <section style="border-top:1.5px solid var(--brown-600)">
+        <div onClick="{{ openNext }}" style="max-width:1240px;margin:0 auto;padding:56px max(4vw,16px) 110px;cursor:pointer;display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:14px;color:var(--fg-3);margin-bottom:12px">{{ t.next }}</div>
+            <div style="font-size:clamp(28px,4vw,48px);font-weight:700;letter-spacing:-0.035em;line-height:1.1;color:var(--brown-600)">{{ next.title }}</div>
+          </div>
+          <x-import component-from-global-scope="HumanHoursDesignSystem_479b56.Icon" name="arrow-right" size="{{ 32 }}" hint-size="32px,32px"></x-import>
+        </div>
+      </section>
+    </main>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const T = {
+  ko: {
+    role: '브랜드 · 편집 디자이너',
+    lead: ['공공 프로그램과 축제,', '브랜드를 위한', '아이덴티티와 인쇄물을', '만들어 왔습니다.'],
+    aboutBody: '하나의 그래픽이 포스터, 사인, 굿즈, 웹으로 이어질 때까지 같은 목소리를 유지하도록 시스템을 설계합니다. 현장에서 오래 쓰이는 디자인을 좋아해요.',
+    workNote: '작업 이미지는 곧 업데이트됩니다.',
+    view: '자세히 보기',
+    svc: [
+      { no: '01', title: '브랜드 아이덴티티', body: '로고와 컬러, 타입, 적용 규칙까지 하나의 시스템으로 설계합니다.' },
+      { no: '02', title: '편집 디자인', body: '리플릿, 프로그램북, 포스터처럼 끝까지 읽히는 인쇄물을 만듭니다.' },
+      { no: '03', title: '그래픽 디자인', body: '행사와 캠페인의 키 비주얼, 사인, 굿즈를 만듭니다.' },
+      { no: '04', title: '패키지 · 웹', body: '제품 패키지와 웹사이트까지 같은 톤으로 이어 갑니다.' }
+    ],
+    contactLines: ['끝까지 봐 주셔서', '감사합니다.'],
+    contactBody: '포트폴리오 PDF도 확인해 보세요.',
+    toTop: '맨 위로',
+    back: '작업 목록', next: '다음 작업',
+    summaryPh: '프로젝트를 한두 문장으로 설명해 주세요.',
+    mClient: '클라이언트', mField: '분야', mRole: '역할', mYear: '연도',
+    s1: '배경', s1Ph: '프로젝트가 시작된 이유와 풀어야 했던 문제를 적어 주세요.',
+    s2: '과정', s2Ph: '시도한 방향과 결정의 근거를 적어 주세요.',
+    s3: '결과', s3Ph: '완성된 결과물과 그 이후의 변화를 적어 주세요.',
+    cats: { brand: '브랜드 아이덴티티', editorial: '편집 · 그래픽', package: '패키지', web: '웹', personal: '개인 작업', etc: '기타' }
+  },
+  en: {
+    role: 'Brand & Editorial Designer',
+    lead: ['Identities and print', 'for public programs,', 'festivals and brands.'],
+    aboutBody: 'I design systems that keep one voice as a graphic travels from poster to signage, merchandise and web.',
+    workNote: 'Project images are coming soon.',
+    view: 'View project',
+    svc: [
+      { no: '01', title: 'Brand Identity', body: 'Logo, colour, type and usage rules, designed as one system.' },
+      { no: '02', title: 'Editorial', body: 'Leaflets, program books and posters that are read to the end.' },
+      { no: '03', title: 'Graphic', body: 'Key visuals, signage and merchandise for events and campaigns.' },
+      { no: '04', title: 'Package & Web', body: 'Packaging and websites carried in the same tone.' }
+    ],
+    contactLines: ['Thank you', 'for stopping by.'],
+    contactBody: 'If there is a place for me on your team, write to me anytime. I’m happy to send a PDF portfolio too.',
+    toTop: 'Back to top',
+    back: 'All work', next: 'Next project',
+    summaryPh: 'Describe the project in one or two sentences.',
+    mClient: 'Client', mField: 'Field', mRole: 'Role', mYear: 'Year',
+    s1: 'Context', s1Ph: 'Why the project started and the problem it had to solve.',
+    s2: 'Process', s2Ph: 'The directions you tried and why you chose this one.',
+    s3: 'Outcome', s3Ph: 'The final work and what changed after.',
+    cats: { brand: 'Brand Identity', editorial: 'Editorial & Graphic', package: 'Package', web: 'Web', personal: 'Personal', etc: 'Other' }
+  }
+};
+const PROJECTS = [
+  { ko: '용산어린이정원 프로그램', en: 'Yongsan Children’s Garden Program', cat: 'editorial' },
+  { ko: '용산드림랜드 어린이날 행사', en: 'Yongsan Dreamland Children’s Day', cat: 'brand' },
+  { ko: '용산드림랜드 워터페스티벌', en: 'Yongsan Dreamland Water Festival', cat: 'brand' },
+  { ko: '어텀위켄드', en: 'Autumn Weekend', cat: 'editorial' },
+  { ko: '패키지 디자인', en: 'Package Design', cat: 'package' },
+  { ko: '개인 프로젝트', en: 'Personal Project', cat: 'personal' },
+  { ko: '에브리바이크', en: 'Everybike', cat: 'brand' },
+  { ko: '웹 사이트', en: 'Website', cat: 'web' },
+  { ko: '기타', en: 'Etc.', cat: 'etc' }
+];
+class Component extends DCLogic {
+  state = { lang: 'ko', open: null, menu: false, mini: false };
+  rootRef = React.createRef();
+  pendRef = React.createRef();
+  videoRef = React.createRef();
+  keyCanvasRef = React.createRef();
+  keyVideoRef = React.createRef();
+  stepKey() {
+    const v = this.keyVideoRef.current, c = this.keyCanvasRef.current;
+    if (!v || !c || !window.HHKey || v.readyState < 2) return;
+    if (window.scrollY > window.innerHeight * 0.8) return;
+    if (v.paused) v.play().catch(() => {});
+    if (v.currentTime === this.keyT) return;
+    this.keyT = v.currentTime;
+    if (window.HHKey.live(v, c) && c.style.opacity !== '1') c.style.opacity = '1';
+  }
+  floatRef = React.createRef();
+  fl = { host: null, items: [], mx: 0, my: 0, shown: false };
+  setupFloat(host) {
+    const f = this.fl;
+    f.host = host; f.shown = false;
+    f.items = [...host.querySelectorAll('[data-obj]')].map((o, i) => {
+      const it = {
+        o, m: o.querySelector('[data-fl]'), p: o.querySelector('[data-px]'),
+        base: i === 0 ? 0 : (Math.random() * 16 - 8),
+        amp: +o.dataset.amp || 10, depth: +o.dataset.depth || 14,
+        speed: (Math.PI * 2) / (3 + Math.random() * 2), phase: Math.random() * Math.PI * 2,
+        x: 0, y: 0
+      };
+      o.style.willChange = 'transform, opacity';
+      o.style.transform = `rotate(${it.base}deg)` + (this.reduce ? '' : ' scale(.8)');
+      o.style.opacity = this.reduce ? '1' : '0';
+      return it;
+    });
+    if (this.reduce) return;
+    this.flIO && this.flIO.disconnect();
+    this.flIO = new IntersectionObserver(es => {
+      if (!es[0].isIntersecting) return;
+      f.items.forEach((it, i) => {
+        it.o.style.transition = `transform .9s cubic-bezier(.34,1.56,.64,1) ${i * 0.08}s, opacity .5s ease ${i * 0.08}s`;
+        it.o.style.transform = `rotate(${it.base}deg) scale(1)`;
+        it.o.style.opacity = '1';
+      });
+      this.flIO.disconnect();
+    }, { threshold: 0.25 });
+    this.flIO.observe(host);
+  }
+  stepFloat(t) {
+    const host = this.floatRef.current, f = this.fl;
+    if (host !== f.host) { if (host) this.setupFloat(host); else { f.host = null; return; } }
+    if (this.reduce || !host) return;
+    f.items.forEach(it => {
+      const y = Math.sin(t * it.speed + it.phase) * it.amp;
+      const r = Math.sin(t * it.speed * 0.8 + it.phase) * 0.5;
+      it.m.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0) rotate(${r.toFixed(3)}deg)`;
+      it.x += (f.mx * it.depth - it.x) * 0.08;
+      it.y += (f.my * it.depth - it.y) * 0.08;
+      it.p.style.transform = `translate3d(${it.x.toFixed(2)}px, ${it.y.toFixed(2)}px, 0)`;
+    });
+  }
+  pend = { a: 0.5, v: 0, drag: false, last: 0, px: 0, py: 0 };
+  componentDidMount() {
+    this.reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.onKey = e => { if (e.key === 'Escape') this.setState({ menu: false }); };
+    this.onMove = e => this.move(e);
+    this.onUp = () => { if (this.pend.drag) this.pend.drag = false; };
+    window.addEventListener('keydown', this.onKey);
+    window.addEventListener('pointermove', this.onMove);
+    window.addEventListener('pointerup', this.onUp);
+    this.onScroll = () => {
+      const v = this.videoRef.current; if (!v) return;
+      v.style.opacity = String(1 - Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.7))));
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.onVis = () => { if (window.ScrollTrigger && window.ScrollTrigger.getAll().length === 0) this.unhide(); };
+    document.addEventListener('visibilitychange', this.onVis);
+    this.onScroll();
+    this.onFlMove = e => { this.fl.mx = (e.clientX / window.innerWidth) * 2 - 1; this.fl.my = (e.clientY / window.innerHeight) * 2 - 1; };
+    window.addEventListener('pointermove', this.onFlMove, { passive: true });
+    const tick = () => { this.stepKey(); this.stepFloat(performance.now() / 1000); this.stepPend(); this.raf = requestAnimationFrame(tick); };
+    this.raf = requestAnimationFrame(tick);
+    let n = 0;
+    const wait = () => { if (window.gsap && window.ScrollTrigger) this.initMotion(); else if (n++ < 100) setTimeout(wait, 50); };
+    wait();
+  }
+  componentDidUpdate() {
+    // dc 런타임은 prevState를 넘겨주지 않으므로 직접 이전 상태를 기억
+    const prev = this._prevSt || { open: null, lang: this.state.lang };
+    this._prevSt = { open: this.state.open, lang: this.state.lang };
+    if (prev.open !== this.state.open) requestAnimationFrame(() => this.initMotion());
+    else if (prev.lang !== this.state.lang && window.ScrollTrigger) requestAnimationFrame(() => window.ScrollTrigger.refresh());
+  }
+  componentWillUnmount() {
+    cancelAnimationFrame(this.raf);
+    window.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('pointermove', this.onMove);
+    window.removeEventListener('pointerup', this.onUp);
+    window.removeEventListener('scroll', this.onScroll);
+    window.removeEventListener('pointermove', this.onFlMove);
+    this.flIO && this.flIO.disconnect();
+    document.removeEventListener('visibilitychange', this.onVis);
+    this.ctx && this.ctx.revert();
+    this.ctx = null;
+  }
+  initMotion() {
+    try { this._initMotion(); } catch (e) { console.warn('motion init failed: ' + (e && e.message)); this.unhide(); }
+  }
+  unhide() {
+    document.querySelectorAll('[data-fade],[data-th],[data-par],[data-line],[data-wt],[data-herochar],[data-cap],[data-wm] span span').forEach(el => {
+      ['opacity', 'transform', 'translate', 'rotate', 'scale', 'clip-path', 'visibility'].forEach(p => el.style.removeProperty(p));
+    });
+    document.querySelectorAll('[data-curve]').forEach(p => { p.style.strokeDasharray = 'none'; p.style.strokeDashoffset = '0'; });
+  }
+  _initMotion() {
+    const g = window.gsap, ST = window.ScrollTrigger, root = this.rootRef.current;
+    if (!root) return;
+    if (this.ctx && this.ctxOpen === this.state.open) return;
+    this.ctxOpen = this.state.open;
+    this.ctx && this.ctx.revert();
+    if (!g || !ST || this.reduce) { this.setState({ mini: this.state.open != null }); return; }
+    g.registerPlugin(ST);
+    this.ctx = g.context(() => {
+      const q = s => root.querySelectorAll(s);
+      if (this.state.open == null) {
+        if (!document.hidden) g.from(q('[data-wm] span span'), { yPercent: 110, duration: 1.1, ease: 'expo.out', stagger: 0.06 });
+        if (!document.hidden) g.from(q('[data-cap]'), { y: 12, opacity: 0, duration: 0.8, delay: 0.6, ease: 'power3.out' });
+        if (!document.hidden) g.from(q('[data-herochar]'), { y: 60, opacity: 0, duration: 1.4, delay: 0.2, ease: 'expo.out' });
+
+        const hero = root.querySelector('[data-hero]');
+        g.to(q('[data-wmwrap]'), { scale: 0.9, yPercent: -10, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: true } });
+        ST.create({ trigger: root.querySelector('[data-wmwrap]'), start: 'bottom 64px', onEnter: () => this.setState({ mini: true }), onLeaveBack: () => this.setState({ mini: false }) });
+        const path = root.querySelector('[data-curve]');
+        if (path) {
+          const L = path.getTotalLength();
+          g.set(path, { strokeDasharray: L, strokeDashoffset: L });
+          g.to(path, { strokeDashoffset: 0, ease: 'none', scrollTrigger: { trigger: '#about', start: 'top 80%', end: 'bottom 40%', scrub: 1 } });
+        }
+        q('[data-work]').forEach(el => {
+          const so = { trigger: el, start: 'top 80%' };
+          g.fromTo(el.querySelector('[data-th]'), { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.1, ease: 'expo.inOut', scrollTrigger: so });
+          g.fromTo(el.querySelector('[data-par]'), { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+          g.from(el.querySelector('[data-wt]'), { x: -24, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { ...so } });
+        });
+      } else {
+        this.setState({ mini: true });
+      }
+      q('[data-lines]').forEach(el => g.from(el.querySelectorAll('[data-line]'), { yPercent: 105, duration: 1, ease: 'expo.out', stagger: 0.08, scrollTrigger: { trigger: el, start: 'top 85%' } }));
+      q('[data-fade]').forEach(el => g.from(el, { y: 28, opacity: 0, duration: 0.9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 88%' } }));
+    }, root);
+    ST.refresh();
+    setTimeout(() => { if (ST.getAll().length === 0) this.unhide(); }, 1500);
+  }
+  move(e) {
+    if (!this.reduce && window.gsap) {
+      const mag = e.target.closest ? e.target.closest('[data-mag]') : null;
+      if (mag !== this.magEl) {
+        if (this.magEl) window.gsap.to(this.magEl, { x: 0, y: 0, duration: 1, ease: 'elastic.out(1, .4)' });
+        this.magEl = mag;
+      }
+      if (mag) {
+        const r = mag.getBoundingClientRect();
+        window.gsap.to(mag, { x: (e.clientX - r.left - r.width / 2) * 0.3, y: (e.clientY - r.top - r.height / 2) * 0.3, duration: 0.4, ease: 'power3.out' });
+      }
+    }
+    const p = this.pend, el = this.pendRef.current;
+    if (!el) return;
+    if (p.drag) {
+      const r = el.getBoundingClientRect();
+      const a = -Math.atan2(e.clientX - p.px, Math.max(20, e.clientY - p.py));
+      p.v = a - p.a; p.a = a;
+      return;
+    }
+    const img = el.querySelector('img');
+    if (img && !this.reduce) {
+      const r = img.getBoundingClientRect();
+      if (e.clientX > r.left && e.clientX < r.right && e.clientY > r.top && e.clientY < r.bottom) p.v -= (e.movementX || 0) * 0.0009;
+    }
+  }
+  onPendDown = e => {
+    const el = this.pendRef.current; if (!el) return;
+    e.preventDefault();
+    const r = el.getBoundingClientRect();
+    const host = el.parentElement.getBoundingClientRect();
+    this.pend.px = host.left + host.width / 2;
+    this.pend.py = host.top;
+    this.pend.drag = true;
+  };
+  stepPend() {
+    const p = this.pend, el = this.pendRef.current;
+    if (!el) return;
+    if (this.reduce) { el.style.transform = 'rotate(0rad)'; return; }
+    if (!p.drag) { p.v += -p.a * 0.012; p.v *= 0.985; p.a += p.v; }
+    p.a = Math.max(-1.3, Math.min(1.3, p.a));
+    el.style.transform = `rotate(${p.a}rad)`;
+  }
+  goto(open, id) {
+    const same = open === this.state.open;
+    this.setState({ open, menu: false }, () => requestAnimationFrame(() => {
+      if (!id) return window.scrollTo({ top: 0, behavior: same ? 'smooth' : 'auto' });
+      const el = document.getElementById(id);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - (id === 'about' ? 0 : 40), behavior: same ? 'smooth' : 'auto' });
+    }));
+  }
+  nav(id) { return e => { e && e.preventDefault && e.preventDefault(); this.goto(null, id); }; }
+  renderVals() {
+    const { lang, open, menu, mini } = this.state;
+    const t = T[lang];
+    const works = PROJECTS.map((p, i) => ({ no: String(i + 1).padStart(2, '0'), title: p[lang], catLabel: t.cats[p.cat], open: () => this.goto(i) }));
+    const nextIdx = open == null ? 0 : (open + 1) % works.length;
+    const showMini = mini || open != null;
+    const btn = on => ({ border: 0, cursor: 'pointer', minWidth: 36, height: 30, padding: '0 10px', borderRadius: 999, fontFamily: 'var(--font-mono)', fontSize: 12, background: on ? 'var(--brown-600)' : 'transparent', color: on ? 'var(--mint-300)' : 'var(--fg-2)' });
+    return {
+      t, works, rootRef: this.rootRef, videoRef: this.videoRef, keyCanvasRef: this.keyCanvasRef, keyVideoRef: this.keyVideoRef, floatRef: this.floatRef, pendRef: this.pendRef, onPendDown: this.onPendDown,
+      isHome: open == null, isDetail: open != null,
+      cur: works[open ?? 0], next: works[nextIdx],
+      openNext: () => this.goto(nextIdx),
+      headerStyle: { position: 'fixed', top: 0, left: 0, right: 0, zIndex: 30, height: 64, transition: 'background .3s, border-color .3s', background: showMini ? 'rgba(245,243,237,.8)' : 'transparent', backdropFilter: showMini ? 'blur(16px)' : 'none', WebkitBackdropFilter: showMini ? 'blur(16px)' : 'none', borderBottom: '1px solid ' + (showMini ? 'var(--border-hairline)' : 'transparent') },
+      miniStyle: { fontSize: 24, fontWeight: 700, letterSpacing: '-0.05em', color: 'var(--brown-600)', textDecoration: 'none', opacity: showMini ? 1 : 0, transition: 'opacity .3s', pointerEvents: showMini ? 'auto' : 'none' },
+      menuStyle: { position: 'fixed', inset: 0, zIndex: 50, background: 'var(--brown-600)', clipPath: menu ? 'inset(0 0 0 0)' : 'inset(0 0 100% 0)', transition: this.reduce ? 'none' : 'clip-path .6s cubic-bezier(.7,0,.2,1)', visibility: menu ? 'visible' : 'hidden', transitionProperty: 'clip-path, visibility', transitionDelay: menu ? '0s, 0s' : '0s, .6s' },
+      menuLinks: [['about', 'About'], ['work', 'Work'], ['services', 'Services'], ['contact', 'Contact']].map(([id, label], i) => ({ no: '0' + (i + 1), label, go: this.nav(id) })),
+      openMenu: () => this.setState({ menu: true }), closeMenu: () => this.setState({ menu: false }),
+      koBtn: btn(lang === 'ko'), enBtn: btn(lang === 'en'),
+      setKo: () => this.setState({ lang: 'ko' }), setEn: () => this.setState({ lang: 'en' }),
+      navTop: this.nav(null), navWork: this.nav('work'), navContact: this.nav('contact')
+    };
+  }
+}
+</script>
+</body>
+</html>
