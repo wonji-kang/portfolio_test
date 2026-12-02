@@ -1,0 +1,10 @@
+:root{
+--font-sans:"Pretendard Variable",Pretendard,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;
+--font-letter:"Gowun Batang","Nanum Myeongjo",serif;
+--font-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+--font-display:var(--font-sans);
+--weight-regular:400;--weight-medium:500;--weight-semibold:600;--weight-bold:700;
+--text-display:72px;--text-h1:48px;--text-h2:36px;--text-h3:26px;--text-title:20px;--text-lg:18px;--text-md:16px;--text-sm:14px;--text-xs:12px;
+--leading-tight:1.15;--leading-snug:1.35;--leading-body:1.7;--leading-letter:2;
+--tracking-display:-0.025em;--tracking-heading:-0.015em;--tracking-body:-0.005em;--tracking-label:0.08em;
+}

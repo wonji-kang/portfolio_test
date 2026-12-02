@@ -1,0 +1,26 @@
+:root{
+/* Paper & ink — base */
+--paper-0:#FBFAF6;--paper-1:#F5F3ED;--paper-2:#ECE9E1;--paper-3:#DDD9CF;
+--warm-gray:#C5C2BA;--stone:#8C8880;--ink-3:#6B6862;--ink-2:#4A4845;--charcoal:#262626;--ink-0:#141414;
+/* Brand — from logo */
+--brown-50:#F5EEED;--brown-100:#E8D8D6;--brown-300:#A8807E;--brown-600:#4F2D2C;--brown-700:#3B201F;--brown-900:#2A1716;
+--mint-50:#F1F8F6;--mint-100:#E0EFEA;--mint-300:#BFDCD4;--mint-500:#8DBDB0;--mint-700:#4E8576;
+--brand-primary:var(--brown-600);--brand-secondary:var(--mint-300);
+/* Materials */
+--kraft:#C9A97E;--wax:#F1E6CF;--flame:#F2B84B;--flame-core:#FFF1C9;--glass:rgba(255,255,255,.55);
+/* Status */
+--success:#3D7A56;--success-50:#E8F1EB;--warning:#B97E14;--warning-50:#F7EEDB;--danger:#C2442B;--danger-50:#FCEDE9;
+
+/* Semantic */
+--accent:var(--brown-600);--accent-strong:var(--brown-700);--accent-soft:var(--mint-100);--on-accent:var(--mint-300);
+--bg-page:var(--paper-1);--bg-sunken:var(--paper-2);--surface-card:var(--paper-0);--surface-sheet:#FFFFFF;--surface-inverse:var(--brown-600);--surface-brand:var(--mint-300);--on-surface-brand:var(--brown-600);
+--fg-1:var(--charcoal);--fg-2:var(--ink-2);--fg-3:var(--ink-3);--fg-muted:var(--stone);--fg-inverse:var(--paper-1);
+--text-body:var(--fg-1);--text-secondary:var(--fg-2);--text-caption:var(--fg-3);--text-link:var(--accent);
+--border-hairline:rgba(38,38,38,.12);--border-default:var(--warm-gray);--border-strong:var(--charcoal);
+--focus-ring:var(--accent);--overlay-scrim:rgba(20,20,20,.48);
+/* Room themes (scene colour only — type & buttons stay constant) */
+--room-quiet-bg:#2B2722;--room-quiet-light:#F3D9A4;
+--room-celebration-bg:#1E2246;--room-celebration-light:#FFD166;
+--room-memory-bg:#E9E2D4;--room-memory-light:#FFFFFF;
+--room-milestone-bg:#F2EEE6;--room-milestone-light:#BFDCD4;
+}

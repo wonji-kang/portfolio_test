@@ -1,0 +1,12 @@
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg-page);color:var(--text-body);font-family:var(--font-sans);font-size:var(--text-md);line-height:var(--leading-body);letter-spacing:var(--tracking-body);-webkit-font-smoothing:antialiased;word-break:keep-all;}
+a{color:var(--text-link);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--accent-strong)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:3px}
+::selection{background:var(--accent-soft)}
+.hh-label{font-family:var(--font-mono);font-size:var(--text-xs);letter-spacing:var(--tracking-label);text-transform:uppercase;color:var(--fg-3)}
+@keyframes hh-flicker{0%,100%{transform:translateX(-50%) scale(1,1) rotate(-1deg)}25%{transform:translateX(-50%) scale(.96,1.04) rotate(1.5deg)}50%{transform:translateX(-50%) scale(1.03,.97) rotate(-.5deg)}75%{transform:translateX(-50%) scale(.98,1.02) rotate(1deg)}}
+@keyframes hh-smoke{0%{opacity:.6;transform:translate(-50%,0) scale(.6)}100%{opacity:0;transform:translate(-50%,-28px) scale(1.4)}}
+@keyframes hh-fade-up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:0ms!important;animation-iteration-count:1!important}}
